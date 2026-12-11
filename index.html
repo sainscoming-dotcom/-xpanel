@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>УЦП УМВД — Учёт и отчётность</title>
+<meta name="claude:search" content="Сайт учёта сотрудников УЦП УМВД: еженедельная норма и отчёты со ссылками, список сотрудников с баллами, предупреждениями и выговорами, заявки на вступление с выдачей звания и должности. Меню-бургер, вход по коду, стиль официального портала.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf5e4;--card:#fffdf6;--tx:#2a1f08;--mu:#7a6a45;--ac:#8a6414;--gd:#d4a82a;--bd:#d9d4c3;--rd:#b3261e;--gr:#1d7a46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17130a;--card:#221b0d;--tx:#f6ecd2;--mu:#b9a77a;--ac:#a8791a;--gd:#e8c25a;--bd:#2c3659;--rd:#ff7b72;--gr:#5ccf8e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17130a;--card:#221b0d;--tx:#f6ecd2;--mu:#b9a77a;--ac:#a8791a;--gd:#e8c25a;--bd:#2c3659;--rd:#ff7b72;--gr:#5ccf8e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(135deg,#f3d77a,#c9a227 55%,#9a7410);color:#2a1d00;display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:3px solid #7a5a10;box-shadow:0 3px 14px #c9a22755}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#e8c25a;z-index:10}
+header h1{font-size:16px;margin:0;flex:1}header small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.burger{background:none;border:0;color:#2a1d00;font-size:26px;cursor:pointer;line-height:1}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:260px;max-width:85%;background:var(--card);z-index:20;transform:translateX(-105%);transition:.2s;padding:calc(20px + env(safe-area-inset-top,0px)) 14px;border-right:3px solid var(--gd);overflow:auto}
+#drawer.open{transform:none}#shade{position:fixed;inset:0;background:#0008;z-index:15;display:none}#shade.open{display:block}
+#drawer a{display:block;padding:11px 10px;border-radius:8px;color:var(--tx);cursor:pointer;margin-bottom:2px}#drawer a:hover,#drawer a.on{background:var(--bd)}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--gd);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #c9a22722}.sub{align-items:center;margin-top:6px}.sub>button{flex:0 0 auto;min-width:0}
+h2{margin:0 0 10px;font-size:18px;color:var(--ac)}h3{margin:0 0 6px;font-size:15px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:80px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit}
+button.b.g{background:var(--gr)}button.b.r{background:var(--rd)}button.b.o{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--bd);margin-right:4px}.tag.gd{background:var(--gd);color:#1a1a1a}
+.mu{color:var(--mu)}.ok{color:var(--gr)}.bad{color:var(--rd)}.sp{margin-top:8px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;font:inherit;max-height:320px;overflow:auto}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gd)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+body{background:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--gd) 32%,transparent),transparent 55%),radial-gradient(ellipse at 90% 100%,color-mix(in srgb,var(--gd) 22%,transparent),transparent 50%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}main{position:relative;z-index:1}
+.hero{position:relative;z-index:1;height:190px;display:flex;align-items:center;justify-content:center;gap:26px;perspective:800px;overflow:hidden}
+.coin{position:relative;width:92px;height:104px;transform-style:preserve-3d;animation:spin 8s linear infinite}
+.coin i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 14%,100% 55%,50% 100%,0 55%,0 14%);background:linear-gradient(160deg,#fff0b0,#d4a82a 45%,#8a6414);transform:translateZ(calc(var(--z)*1px));display:flex;align-items:center;justify-content:center;font-style:normal;font-size:44px;color:#5a3f06}
+.orbit{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border:2px solid var(--gd);border-radius:50%;opacity:.55;box-shadow:0 0 18px var(--gd);transform-style:preserve-3d;animation:orb 7s linear infinite}
+.orbit.o2{width:140px;height:140px;margin:-70px 0 0 -70px;animation-duration:5s;animation-direction:reverse}
+.hero .tx{position:relative;text-align:left}.ttl{font-size:34px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,#8a6414,#f6dc7e,#8a6414);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 2px 6px #c9a22766)}
+@keyframes spin{to{transform:rotateY(360deg)}}@keyframes orb{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}@keyframes shine{to{background-position:220% 0}}
+@keyframes rise{from{opacity:0;transform:perspective(800px) translateY(26px) rotateX(-14deg)}}
+.card{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s,box-shadow .2s}
+.card:hover{box-shadow:0 12px 30px #c9a22744}
+#drawer{transform-origin:left center;transform:perspective(900px) rotateY(-70deg) translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#drawer a{transition:transform .2s,background .2s}#drawer a:hover{transform:translateX(6px) translateZ(0)}
+button.b{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--gd),var(--ac));color:#2a1d00;font-weight:600;box-shadow:0 3px 0 #0003,0 6px 14px #c9a22744;transition:transform .15s,box-shadow .15s}
+button.b:hover{transform:translateY(-2px)}button.b:active{transform:translateY(2px);box-shadow:0 1px 0 #0003}
+button.b::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:skewX(-20deg);transition:left .5s}button.b:hover::after{left:130%}
+button.b.g{background:linear-gradient(180deg,#38b36d,#1d7a46);color:#fff}button.b.r{background:linear-gradient(180deg,#e0554c,#b3261e);color:#fff}button.b.o{background:transparent;color:var(--tx);box-shadow:none;border:1px solid var(--gd)}
+.tag{transition:transform .2s}.tag:hover{transform:translateY(-2px) scale(1.06)}.bar i{background:linear-gradient(90deg,#8a6414,#f6dc7e);transition:width .8s}
+@media(max-width:520px){.hero{height:150px;gap:14px}.ttl{font-size:24px}.coin{width:66px;height:76px}.orbit{width:150px;height:150px;margin:-75px 0 0 -75px}.orbit.o2{width:110px;height:110px;margin:-55px 0 0 -55px}}
+@media(prefers-reduced-motion:reduce){*,.coin,.orbit,.ttl,.card{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><button class="burger" id="bg" aria-label="Меню">☰</button><h1>🛡️ УЦП УМВД<small id="who">Не авторизован</small></h1></header>
+<div id="shade"></div>
+<nav id="drawer"></nav>
+<section class="hero"><div class="orbit"></div><div class="orbit o2"></div><div class="coin" id="coin"></div><div class="tx"><div class="ttl">УЦП УМВД</div><div class="mu">✦ Учёт · Отчётность · Заявки ✦</div></div></section>
+<main id="app"><div class="card mu">Загрузка…</div></main>
+<script>
+(function(){const co=document.getElementById("coin");let h="";for(let z=-9;z<=9;z+=2)h+=`<i style="--z:${z}">${Math.abs(z)===9?"★":""}</i>`;co.innerHTML=h;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const c=document.createElement("canvas");c.id="bgc";document.body.prepend(c);const x=c.getContext("2d");let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener("resize",rs);
+for(let i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,s:Math.random()*.5+.15,a:Math.random()*6.28});
+(function f(){x.clearRect(0,0,W,H);x.shadowColor="#e8c25a";x.shadowBlur=8;P.forEach(p=>{p.y-=p.s;p.a+=.02;p.x+=Math.sin(p.a)*.4;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle="rgba(212,168,42,"+(.35+Math.sin(p.a)*.25)+")";x.fill()});requestAnimationFrame(f)})();
+document.addEventListener("mousemove",e=>{const k=e.target.closest&&e.target.closest(".card");if(!k||k.querySelector("input,textarea,select"))return;const r=k.getBoundingClientRect();k.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*7+"deg");k.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*7+"deg")});
+document.addEventListener("mouseout",e=>{const k=e.target.closest&&e.target.closest(".card");if(k){k.style.setProperty("--rx","0deg");k.style.setProperty("--ry","0deg")}});})();
+const ADMIN_CODE="1243",REG_PASS="4444";
+const RANKS=["Рядовой","Младший сержант","Сержант","Старшина","Прапорщик","Младший лейтенант","Лейтенант","Старший лейтенант","Капитан","Майор","Подполковник","Полковник","Генерал-Майор"];
+const ROLES=["Инструктор","Старший инструктор","Начальник УЦП","Заместитель УЦП","Руководство"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rankLabel=r=>r==="Рядовой"?"Рядовой — 21.000 ₽":r;
+let db=null,staff={},apps={},reps={},norm=5,admin=false,me="",view="norm",editing=null,msg="";
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+admin=ls.get("ucp_admin")==="1";me=ls.get("ucp_me")||"";
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const fmt=d=>d?d.split("-").reverse().join("."):"";
+let from=addDays(today(),-((new Date().getDay()+6)%7)),to=addDays(from,6);
+
+const MENU=[["submit","📝 Подать отчёт"],["norm","📋 Еженедельная норма"],["staff","👥 Сотрудники"],["apps","📨 Заявки"],["reg","✍️ Регистрация"],["login","🔑 Вход по коду"]];
+function drawer(){$("#drawer").innerHTML=`<h3 style="color:var(--ac)">УЦП УМВД</h3>`+MENU.map(([k,t])=>`<a data-v="${k}" class="${view===k?"on":""}">${t}</a>`).join("")+(admin?`<a data-v="logout">🚪 Выйти из режима доступа</a>`:"")}
+function toggle(o){$("#drawer").classList.toggle("open",o);$("#shade").classList.toggle("open",o)}
+$("#bg").onclick=()=>toggle(true);$("#shade").onclick=()=>toggle(false);
+$("#drawer").onclick=e=>{const v=e.target.dataset.v;if(!v)return;toggle(false);if(v==="logout"){admin=false;ls.set("ucp_admin","0");view="norm"}else view=v;msg="";editing=null;render()};
+
+function reportText(o){const links=(o.links||[]).map((l,i)=>`${i+1}. ${l}`).join("\n")||"—";
+return `Я, ${o.role||"сотрудник"} УЦП при УМВД ${o.rank||""} ${o.fio||""} (${o.nick||""}), ниже прилагаю свою еженедельную отчётность о проделанной работе за период от ${fmt(o.from)} по ${fmt(o.to)}.\n\n${o.desc?"Описание проделанной работы:\n"+o.desc+"\n\n":""}Проделанная работа (ссылки):\n${links}\n\n${o.comment?"Общий комментарий: "+o.comment+"\n\n":""}Дата: ${fmt(o.date||today())}`}
+const find=nick=>Object.entries(staff).find(([id,s])=>s.nick.toLowerCase()===String(nick).trim().toLowerCase());
+function setW(h){const m=$("#app");m.innerHTML=h}
+
+function vNorm(){
+const sel=Object.entries(staff).map(([id,s])=>s.nick);
+const cnt=n=>Object.values(reps).filter(r=>r.nick.toLowerCase()===n.toLowerCase()&&r.from===from&&r.to===to).reduce((a,r)=>a+(r.links||[]).length,0);
+const rows=Object.values(staff).sort((a,b)=>a.nick.localeCompare(b.nick)).map(s=>{const c=cnt(s.nick),p=Math.min(100,Math.round(c/norm*100));return `<tr><td>${esc(s.nick)}<div class="mu">${esc(s.role)}</div></td><td style="width:45%"><div class="bar"><i style="width:${p}%"></i></div></td><td class="${c>=norm?"ok":"bad"}">${c}/${norm}</td></tr>`}).join("")||`<tr><td class="mu">Сотрудников пока нет</td></tr>`;
+const allRep=Object.entries(reps).filter(([i,r])=>r.from===from&&r.to===to).sort((a,b)=>b[1].created-a[1].created).map(([id,r])=>`<div class="card"><b>${esc(r.nick)}</b> <span class="mu">${fmt(r.from)}–${fmt(r.to)}</span>${admin?` <button class="b r" data-del="rep:${id}">Удалить</button>`:""}<pre>${esc(reportText(r))}</pre></div>`).join("");
+setW(`<div class="card"><h2>Еженедельная норма</h2>
+<div class="row"><div><label>Период с</label><input type="date" id="f" value="${from}"></div><div><label>по</label><input type="date" id="t" value="${to}"></div></div>
+<p class="mu sp">Норма на неделю: <b>${norm}</b> ссылок на проделанную работу.</p>
+${admin?`<div class="row"><input type="number" id="nm" min="1" value="${norm}"><button class="b" id="nms">Сохранить норму</button></div>`:""}</div>
+<div class="card"><h3>Выполнение нормы за период</h3><div class="tw"><table>${rows}</table></div></div>
+<div class="card"><h2>Сдать отчёт</h2>
+<label>Ваш ник</label><input id="rn" list="nl" value="${esc(me)}" placeholder="Никнейм из списка сотрудников"><datalist id="nl">${sel.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+<label>Ссылки на проделанную работу (каждая с новой строки)</label><textarea id="rl" placeholder="https://..."></textarea>
+<label>Общий комментарий (необязательно)</label><input id="rc">
+<div class="sp"><button class="b" id="rs">Сдать отчёт</button> <button class="b o" id="rp">Показать текст</button></div>
+<div id="rm" class="sp ${msg.startsWith("✓")?"ok":"bad"}">${esc(msg)}</div><div id="rt"></div></div>
+<h3>Отчёты за период</h3>${allRep||`<div class="card mu">Отчётов за этот период нет</div>`}`);
+$("#f").onchange=e=>{from=e.target.value;render()};$("#t").onchange=e=>{to=e.target.value;render()};
+const build=()=>{const nick=$("#rn").value.trim(),f=find(nick);if(!f)return null;const s=f[1];return {nick:s.nick,fio:s.fio,rank:s.rank,role:s.role,from,to,date:today(),comment:$("#rc").value.trim(),links:$("#rl").value.split("\n").map(x=>x.trim()).filter(Boolean),created:Date.now()}};
+$("#rp").onclick=()=>{const o=build();$("#rt").innerHTML=o?`<pre>${esc(reportText(o))}</pre><button class="b o" id="cp">Копировать</button>`:"";if(!o){msg="Ник не найден в списке сотрудников";return render()}$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(reportText(o));$("#cp").textContent="Скопировано"}catch(e){$("#cp").textContent="Выделите текст и скопируйте вручную"}}};
+$("#rs").onclick=async()=>{const o=build();if(!o){msg="Ник не найден — сначала зарегистрируйтесь и дождитесь принятия заявки";return render()}if(!o.links.length){msg="Добавьте хотя бы одну ссылку";return render()}ls.set("ucp_me",o.nick);me=o.nick;try{await db.collection("reports").add(o);msg="✓ Отчёт сдан"}catch(e){msg="Не удалось сохранить отчёт"}render()};
+if(admin)$("#nms").onclick=async()=>{const v=Math.max(1,+$("#nm").value||1);try{await db.doc("settings/main").set({norm:v})}catch(e){}};}
+
+function vStaff(){
+if(!admin)return setW(`<div class="card"><h2>Сотрудники</h2>${Object.values(staff).sort((a,b)=>RANKS.indexOf(b.rank)-RANKS.indexOf(a.rank)).map(s=>card(null,s)).join("")||'<p class="mu">Список пуст</p>'}<p class="mu">Для редактирования введите код доступа (меню → Вход по коду).</p></div>`);
+setW(`<div class="card"><h2>Сотрудники</h2><button class="b g" id="add">+ Добавить сотрудника</button><div id="ed"></div></div>`+Object.entries(staff).sort((a,b)=>RANKS.indexOf(b[1].rank)-RANKS.indexOf(a[1].rank)).map(([id,s])=>card(id,s)).join(""));
+$("#add").onclick=()=>{editing="new";render()};}
+function opt(a,v){return a.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}
+function form(id,s){return `<div class="card" style="border-color:var(--gd)"><div class="row"><div><label>Ник</label><input id="e_n" value="${esc(s.nick)}"></div><div><label>ФИО</label><input id="e_f" value="${esc(s.fio)}"></div></div>
+<div class="row"><div><label>Звание</label><select id="e_r">${opt(RANKS,s.rank)}</select></div><div><label>Должность</label><select id="e_o">${opt(ROLES,s.role)}</select></div><div><label>Баллы</label><input type="number" id="e_p" value="${s.points||0}"></div></div>
+<label>Предупреждения (каждое с новой строки)</label><textarea id="e_w">${esc((s.warns||[]).join("\n"))}</textarea>
+<label>Выговоры (каждый с новой строки)</label><textarea id="e_v">${esc((s.reprs||[]).join("\n"))}</textarea>
+<div class="sp"><button class="b g" data-save="${id}">Сохранить</button> <button class="b o" data-cancel="1">Отмена</button></div></div>`}
+function card(id,s){if(id&&editing===id)return form(id,s);
+return `<div class="card"><b>${esc(s.nick)}</b> <span class="mu">${esc(s.fio)}</span><div class="sp"><span class="tag gd">${esc(s.role)}</span><span class="tag">${esc(s.rank)}</span><span class="tag">Баллы: ${s.points||0}</span>
+<span class="tag">Предупр.: ${(s.warns||[]).length}</span><span class="tag">Выговоры: ${(s.reprs||[]).length}</span></div>
+${(s.warns||[]).length?`<div class="mu sp">⚠ ${(s.warns||[]).map(esc).join(" · ")}</div>`:""}${(s.reprs||[]).length?`<div class="bad sp">⛔ ${(s.reprs||[]).map(esc).join(" · ")}</div>`:""}
+${id?`<div class="sp"><button class="b o" data-pt="${id}:1">+1 балл</button> <button class="b o" data-pt="${id}:-1">−1 балл</button> <button class="b" data-edit="${id}">Редактировать</button> <button class="b r" data-del="st:${id}">Удалить</button></div>`:""}</div>`}
+
+function vApps(){
+if(!admin)return setW(`<div class="card"><h2>Заявки</h2><p class="mu">Раздел доступен по коду доступа. Подать заявку можно в разделе «Регистрация».</p></div>`);
+const L=Object.entries(apps).sort((a,b)=>b[1].created-a[1].created);
+setW(`<div class="card"><h2>Заявки</h2></div>`+(L.map(([id,a])=>a.status==="new"?`<div class="card"><b>${esc(a.nick)}</b> <span class="mu">${esc(a.fio)}</span><div class="mu">Просит звание: ${esc(a.rank)}</div>
+<div class="row"><div><label>Звание</label><select id="ar_${id}">${opt(RANKS,a.rank)}</select></div><div><label>Должность</label><select id="ao_${id}">${opt(ROLES,"Инструктор")}</select></div></div>
+<div class="sp"><button class="b g" data-ok="${id}">Принять</button> <button class="b r" data-no="${id}">Отклонить</button></div></div>`:`<div class="card mu"><b>${esc(a.nick)}</b> — ${a.status==="ok"?'<span class="ok">принят</span>':'<span class="bad">отклонён</span>'} <button class="b o" data-del="app:${id}">Убрать</button></div>`).join("")||`<div class="card mu">Заявок нет</div>`));}
+
+function vReg(){setW(`<div class="card"><h2>Регистрация</h2><p class="mu">Заполните данные и пароль регистрации. Заявку рассмотрит руководство и выставит звание и должность.</p>
+<label>Никнейм</label><input id="g_n"><label>ФИО</label><input id="g_f"><label>Желаемое звание</label><select id="g_r">${RANKS.map(r=>`<option value="${esc(r)}">${esc(rankLabel(r))}</option>`).join("")}</select>
+<label>Пароль регистрации</label><input id="g_p" type="password"><div class="sp"><button class="b" id="g_s">Отправить заявку</button></div><div id="gm" class="sp ${msg.startsWith("✓")?"ok":"bad"}">${esc(msg)}</div></div>`);
+$("#g_s").onclick=async()=>{const n=$("#g_n").value.trim(),f=$("#g_f").value.trim();if($("#g_p").value!==REG_PASS)msg="Неверный пароль регистрации";else if(!n||!f)msg="Введите ник и ФИО";else if(find(n))msg="Такой ник уже есть в списке";else{try{await db.collection("apps").add({nick:n,fio:f,rank:$("#g_r").value,status:"new",created:Date.now()});ls.set("ucp_me",n);me=n;msg="✓ Заявка отправлена. Ожидайте решения."}catch(e){msg="Не удалось отправить заявку"}}render()}}
+function vLogin(){setW(`<div class="card"><h2>Вход по коду</h2>${admin?'<p class="ok">Режим доступа включён: можно редактировать сотрудников, баллы, роли и заявки.</p>':`<label>Код доступа</label><input id="c" type="password"><div class="sp"><button class="b" id="cs">Войти</button></div><div class="bad sp">${esc(msg)}</div>`}</div>`);
+if(!admin)$("#cs").onclick=()=>{if($("#c").value===ADMIN_CODE){admin=true;ls.set("ucp_admin","1");view="staff";msg=""}else msg="Неверный код";render()}}
+
+let subs=[{t:"",u:""}],sv={},sm="";
+function readSub(){const g=i=>{const e=$(i);return e?e.value:""};sv={f:g("#s_f"),o:g("#s_o"),r:g("#s_r"),d:g("#s_d")};subs=[...document.querySelectorAll(".sub")].map(r=>({t:r.querySelector(".st").value,u:r.querySelector(".su").value}))}
+function vSubmit(){const f=(find(me)||[0,{}])[1];
+setW(`<div class="card"><h2>📝 Подать отчёт</h2><p class="mu">Период: ${fmt(from)} — ${fmt(to)} (меняется в разделе «Еженедельная норма»)</p>
+<label>👤 ФИО</label><input id="s_f" value="${esc(sv.f??f.fio??"")}">
+<div class="row"><div><label>💼 Должность</label><select id="s_o">${opt(ROLES,sv.o||f.role||ROLES[0])}</select></div><div><label>⭐ Звание</label><select id="s_r">${opt(RANKS,sv.r||f.rank||RANKS[0])}</select></div></div>
+<label>🧾 Описание проделанной работы</label><textarea id="s_d" placeholder="Что было сделано за неделю">${esc(sv.d||"")}</textarea>
+<label>🔗 Ссылки по подразделам</label>${subs.map((x,i)=>`<div class="row sub"><input class="st" placeholder="📁 Подраздел" value="${esc(x.t)}"><input class="su" placeholder="https://..." value="${esc(x.u)}"><button class="b r" data-rm="${i}">✕</button></div>`).join("")}
+<div class="sp"><button class="b o" id="s_a">➕ Добавить подраздел</button> <button class="b g" id="s_s">📤 Отправить отчёт</button></div>
+<div class="sp ${sm.startsWith("✓")?"ok":"bad"}">${esc(sm)}</div></div>`);
+$("#s_a").onclick=()=>{readSub();subs.push({t:"",u:""});sm="";render()};
+document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{readSub();subs.splice(+b.dataset.rm,1);if(!subs.length)subs=[{t:"",u:""}];render()});
+$("#s_s").onclick=async()=>{readSub();const links=subs.filter(x=>x.u.trim()).map(x=>(x.t.trim()?x.t.trim()+": ":"")+x.u.trim());
+if(!sv.f.trim()){sm="Введите ФИО";return render()}if(!links.length){sm="Добавьте хотя бы одну ссылку";return render()}
+const st=Object.values(staff).find(s=>s.fio.trim().toLowerCase()===sv.f.trim().toLowerCase());const nick=st?st.nick:(me||sv.f.trim());
+try{await db.collection("reports").add({nick,fio:sv.f.trim(),rank:sv.r,role:sv.o,desc:sv.d.trim(),links,from,to,date:today(),created:Date.now()});sv={};subs=[{t:"",u:""}];sm="✓ Отчёт отправлен"}catch(e){sm="Не удалось отправить отчёт"}render()}}
+function soft(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;render()}
+function render(){drawer();$("#who").textContent=(admin?"Режим доступа · ":"")+(me||"Не авторизован");
+({submit:vSubmit,norm:vNorm,staff:vStaff,apps:vApps,reg:vReg,login:vLogin})[view]();
+if(editing==="new"&&admin){$("#ed").innerHTML=form("new",{nick:"",fio:"",rank:RANKS[0],role:ROLES[0],points:0})}}
+document.addEventListener("click",async e=>{const d=e.target.dataset;if(!db||!admin&&!d.ok)return;try{
+if(d.cancel){editing=null;render()}
+else if(d.edit){editing=d.edit;render()}
+else if(d.pt){const[i,n]=d.pt.split(":");await db.doc("staff/"+i).update({points:(staff[i].points||0)+ +n})}
+else if(d.save){const o={nick:$("#e_n").value.trim(),fio:$("#e_f").value.trim(),rank:$("#e_r").value,role:$("#e_o").value,points:+$("#e_p").value||0,warns:$("#e_w").value.split("\n").map(x=>x.trim()).filter(Boolean),reprs:$("#e_v").value.split("\n").map(x=>x.trim()).filter(Boolean)};if(!o.nick)return;if(d.save==="new")await db.collection("staff").add(o);else await db.doc("staff/"+d.save).set(o);editing=null;render()}
+else if(d.ok){if(!admin)return;const a=apps[d.ok];await db.collection("staff").add({nick:a.nick,fio:a.fio,rank:$("#ar_"+d.ok).value,role:$("#ao_"+d.ok).value,points:0,warns:[],reprs:[]});await db.doc("apps/"+d.ok).update({status:"ok"})}
+else if(d.no){await db.doc("apps/"+d.no).update({status:"no"})}
+else if(d.del){const[k,i]=d.del.split(":");if(e.target.dataset.sure!=="1"){e.target.dataset.sure="1";e.target.textContent="Точно удалить?";return}await db.doc((k==="st"?"staff/":k==="app"?"apps/":"reports/")+i).delete()}
+}catch(err){msg="Нет прав на запись. Нужен доступ к странице."}});
+(async()=>{try{db=await claude.use("db")}catch(e){db=null}
+if(!db){$("#app").innerHTML='<div class="card bad">База данных недоступна. Откройте страницу из аккаунта claude.ai с доступом.</div>';return}
+const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(x=>o[x.id]=x.data());fn(o);soft()},()=>{});
+sub("staff",o=>staff=o);sub("apps",o=>apps=o);sub("reports",o=>reps=o);
+db.doc("settings/main").onSnapshot(s=>{if(s.exists){norm=s.data().norm||5;soft()}},()=>{});
+render()})();
+</script></body></html>
