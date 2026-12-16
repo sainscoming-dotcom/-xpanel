@@ -1,0 +1,433 @@
+<!DOCTYPE html> <html lang="ru"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="theme-color" content="#c99d2e"> <title>УЦП УМВД — Учёт и отчётность</title> <style>
+:root{--bg:#100e08;--panel:#1d190f;--panel2:#262012;--text:#f6edcf;--muted:#b7a77d;--gold:#d9ad3e;--gold2:#f7d879;--line:#554522;--red:#e36e62;--green:#65c58b;--shadow:0 14px 40px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#70551c55,transparent 42%),radial-gradient(ellipse at 90% 85%,#70551c33,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+header{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:0 20px;background:linear-gradient(110deg,#f3d779,#c79b2b 60%,#94701b);color:#261b06;border-bottom:3px solid #806014;box-shadow:0 5px 25px #0006}
+.brand{font-weight:900;font-size:17px;letter-spacing:.4px;flex:1}.brand small{display:block;font-size:11px;font-weight:500;opacity:.75}.iconbtn{border:0;background:#39290818;color:#281d06;font-size:25px;border-radius:10px;padding:5px 10px;cursor:pointer}.head-actions{display:flex;gap:8px}.head-actions button{border:1px solid #654b12;background:#fff3c2aa;color:#2a2009;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}
+.layout{max-width:1180px;margin:auto;padding:18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+aside{position:sticky;top:86px;height:calc(100vh - 105px);overflow:auto;background:#1b170de8;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:12px;padding:12px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}.crest{width:48px;height:54px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 15%,100% 58%,50% 100%,0 58%,0 15%);background:linear-gradient(145deg,#ffe99b,#c28d19);color:#392600;font-size:25px;box-shadow:0 0 22px #d9ad3e66}.logo strong{font-size:14px}.logo small{display:block;color:var(--muted);font-size:11px}
+.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;color:var(--text);background:transparent;border:1px solid transparent;border-radius:10px;padding:11px 12px;margin:3px 0;font:inherit;cursor:pointer;transition:.2s}.navbtn:hover,.navbtn.active{background:#d9ad3e20;border-color:#9e792c;color:var(--gold2);transform:translateX(3px)}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#9d8a5b;padding:13px 10px 4px}
+main{min-width:0}.hero{min-height:175px;border:1px solid #8e6a20;border-radius:18px;background:linear-gradient(120deg,#33270fdd,#17130bdd),radial-gradient(circle at 80% 20%,#d9ad3e44,transparent 40%);display:flex;align-items:center;justify-content:center;gap:25px;text-align:left;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}.hero:before,.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d9ad3e88;border-radius:50%;animation:orbit 12s linear infinite}.hero:after{width:145px;height:145px;animation-direction:reverse;animation-duration:9s}.hero-crest{font-size:58px;filter:drop-shadow(0 0 18px #d9ad3e88);z-index:1}.hero h1{font-size:clamp(25px,4vw,42px);margin:0;background:linear-gradient(90deg,#a97a1b,#ffe99b,#b18320);background-size:200%;color:transparent;background-clip:text;animation:shine 5s linear infinite}.hero p{margin:5px 0 0;color:#c8b783;letter-spacing:.4px}.hero-copy{z-index:1}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes shine{to{background-position:200% 0}}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page{animation:appear .35s ease}.card{background:linear-gradient(145deg,#211c10f5,#17140cf5);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 7px 24px #0004}.card h2{font-size:19px;color:var(--gold2);margin:0 0 12px}.card h3{font-size:15px;margin:0 0 8px;color:#ead69c}.muted{color:var(--muted)}.small{font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input,.field select,.field textarea,input,select,textarea{width:100%;background:#100e08;color:var(--text);border:1px solid #62502b;border-radius:9px;padding:10px 11px;font:inherit;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9ad3e20}textarea{min-height:85px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #b78a25;border-radius:9px;padding:9px 14px;background:linear-gradient(180deg,#e5bd55,#a97b1b);color:#211704;font-weight:800;font:inherit;cursor:pointer;transition:.18s;box-shadow:0 4px 12px #0003}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:translateY(1px)}.btn.green{background:linear-gradient(180deg,#65c58b,#247748);border-color:#2e985d;color:#fff}.btn.red{background:linear-gradient(180deg,#e77b70,#a93b32);border-color:#a93b32;color:#fff}.btn.ghost{background:transparent;color:var(--text);border-color:#76602e;box-shadow:none}.btn.sm{padding:6px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{display:inline-block;border:1px solid #76602e;background:#d9ad3e18;color:#f2d987;border-radius:30px;padding:3px 9px;font-size:11px;margin:2px}.tag.red{color:#ff9a8e;border-color:#8b3932;background:#8b393222}.tag.green{color:#91e2ae;border-color:#31764a;background:#31764a22}
+.stat{padding:15px;border-radius:13px;background:#d9ad3e12;border:1px solid #6b5428}.stat b{display:block;font-size:27px;color:var(--gold2)}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;border-radius:20px;background:#40351d;overflow:hidden;margin:7px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#9e7118,#ffe28a);border-radius:20px}
+table{border-collapse:collapse;width:100%;min-width:420px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #554522;font-size:13px}th{color:#d9bd75;font-weight:700}.tablewrap{overflow-x:auto}.notice{padding:10px 12px;border:1px solid #78602d;border-radius:10px;background:#d9ad3e12;margin:10px 0}.notice.error{border-color:#93433a;color:#ff9b90;background:#8c30251a}.notice.success{border-color:#367a4d;color:#91e2ae;background:#367a4d1a}
+.report{background:#100e08;border:1px solid #4f4328;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,monospace;max-height:360px;overflow:auto}.subrow{display:grid;grid-template-columns:1fr 1.5fr auto;gap:7px;margin:7px 0}.subrow input{min-width:0}
+.empty{color:var(--muted);padding:18px;text-align:center;border:1px dashed #66542d;border-radius:11px}.footer{text-align:center;color:#82734f;font-size:11px;padding:12px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:50;max-width:min(380px,calc(100vw - 36px));padding:12px 16px;border:1px solid var(--gold);border-radius:12px;background:#211b0e;color:var(--text);box-shadow:var(--shadow);opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:none}
+.mobile-nav{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}aside{position:fixed;z-index:30;top:68px;left:0;bottom:0;width:275px;height:auto;border-radius:0 16px 16px 0;transform:translateX(-105%);transition:.25s}aside.open{transform:none}#shade{display:none;position:fixed;inset:68px 0 0;background:#0009;z-index:25}#shade.open{display:block}.mobile-nav{display:inline-flex}.hero{min-height:145px}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:0 11px}.head-actions button{padding:7px;font-size:12px}.layout{padding:9px}.hero{gap:12px;min-height:130px}.hero-crest{font-size:43px}.hero p{font-size:11px}.card{padding:13px}.grid2,.grid3{grid-template-columns:1fr}.subrow{grid-template-columns:1fr}.subrow .btn{justify-self:start}.stat b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body[data-theme="light"]{--bg:#f5f0df;--panel:#fffdf5;--panel2:#f1e7c8;--text:#2a210e;--muted:#776943;--line:#d2c49a;--shadow:0 14px 40px #6d541522;background:radial-gradient(ellipse at 20% 0%,#e6c96a55,transparent 42%),#f5f0df}
+body[data-theme="light"] aside,body[data-theme="light"] .card{background:linear-gradient(145deg,#fffdf5f5,#f5efdff5)}
+body[data-theme="light"] .field input,body[data-theme="light"] .field select,body[data-theme="light"] .field textarea,body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea,body[data-theme="light"] .report{background:#fffdf5;color:#2a210e}
+body[data-theme="light"] .stat{background:#d9ad3e18}
+
+
+/* Визуальная компоновка по референсу: золотая верхняя панель и центральная эмблема */
+.layout{display:block;max-width:980px;padding:20px 18px}
+#main{min-width:0}
+header{height:64px;padding:0 18px}
+.mobile-nav{display:inline-flex}
+aside{position:fixed;z-index:40;top:64px;left:0;bottom:0;width:275px;height:auto;border-radius:0 16px 16px 0;transform:translateX(-105%);transition:transform .28s ease}
+aside.open{transform:translateX(0)}
+#shade{display:none;position:fixed;inset:64px 0 0;background:#0009;z-index:35}
+#shade.open{display:block}
+.hero{min-height:205px;margin:0 auto 20px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;gap:20px}
+.hero:before{width:190px;height:190px;border:2px solid #d9ad3e88;box-shadow:0 0 25px #d9ad3e55,inset 0 0 22px #d9ad3e33}
+.hero:after{width:145px;height:145px;border:1px solid #f4d36c88}
+.hero-crest{font-size:70px;filter:drop-shadow(0 0 15px #d9ad3e99)}
+.hero h1{font-size:clamp(30px,5vw,44px)}
+.hero p{font-size:14px}
+.card{background:linear-gradient(110deg,#211a0df2,#17130bf2);border:1px solid #554522;border-top:3px solid #d9ad3e;border-radius:13px}
+@media(max-width:850px){.layout{display:block;padding:14px 12px}aside{top:64px;left:0;bottom:0;width:min(285px,85vw);height:auto;transform:translateX(-105%)}aside.open{transform:translateX(0)}#shade{inset:64px 0 0}.hero{min-height:170px}.hero-crest{font-size:58px}}
+@media(max-width:560px){.layout{padding:12px 9px}.hero{min-height:150px;gap:12px}.hero:before{width:150px;height:150px}.hero:after{width:115px;height:115px}.hero-crest{font-size:48px}.hero h1{font-size:29px}.hero p{font-size:11px}} 
+.norm-hero{display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 90% 20%,#d9ad3e28,transparent 35%),linear-gradient(120deg,#28200f,#17130b)}
+.norm-hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #d9ad3e55;border-radius:50%;right:-35px;top:-70px;animation:orbit 18s linear infinite}
+.norm-emblem{width:72px;height:82px;flex:0 0 72px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 14%,95% 65%,50% 100%,5% 65%,0 14%);border:2px solid #f4d879;background:linear-gradient(145deg,#f8df91,#9e7118);color:#382707;font-size:36px;font-weight:950;text-shadow:0 1px #fff7;box-shadow:0 0 25px #d9ad3e66}
+.norm-hero h2{font-size:23px;margin:2px 0 4px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#d9ad3e;font-weight:800}
+.criteria-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.criteria{padding:14px 10px;border:1px solid #6a542b;border-radius:12px;background:linear-gradient(145deg,#d9ad3e18,#d9ad3e06);text-align:center;transition:transform .25s,border-color .25s}
+.criteria:hover{transform:translateY(-4px);border-color:#e7c66c}
+.criteria b{display:block;font-size:27px;color:#f4d879;line-height:1.2}
+.criteria span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.norm-person{padding:14px;border:1px solid #5d4a27;border-radius:12px;background:linear-gradient(120deg,#d9ad3e12,transparent);margin:10px 0;animation:appear .35s ease}
+.norm-person-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.norm-person-head strong{font-size:20px;color:#f4d879}
+.norm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.norm-metrics span{padding:8px;border-radius:8px;background:#0002;color:var(--muted);font-size:11px}
+.norm-metrics b{display:block;color:var(--text);font-size:14px;margin-top:2px}
+@media(max-width:650px){.criteria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.norm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.norm-hero{align-items:flex-start}.norm-emblem{width:58px;height:66px;flex-basis:58px;font-size:28px}}
+
+
+.task-hero{display:flex;align-items:center;gap:16px;background:radial-gradient(circle at 90% 15%,#d9ad3e28,transparent 36%),linear-gradient(120deg,#2b210f,#17130b)}
+.task-hero h2{font-size:23px;margin:2px 0 4px}.task-emblem{width:66px;height:74px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 14%,95% 65%,50% 100%,5% 65%,0 14%);background:linear-gradient(145deg,#ffe99b,#a97817);color:#392600;font-size:30px;font-weight:950;box-shadow:0 0 22px #d9ad3e55}
+.task-card{padding:16px;margin:11px 0;border:1px solid #655027;border-left:3px solid var(--gold);border-radius:12px;background:linear-gradient(115deg,#d9ad3e12,#17130b);animation:appear .3s ease;transition:transform .2s,border-color .2s}
+.task-card:hover{transform:translateY(-2px);border-color:#d9ad3e}
+.task-card.overdue{border-left-color:var(--red)}
+.task-card h3{color:var(--gold2);font-size:17px;margin:10px 0 5px}.task-card p{white-space:pre-wrap;margin:5px 0 12px;color:var(--text)}
+.task-top,.task-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.task-meta{font-size:12px;color:var(--muted);border-top:1px solid #554522;padding-top:10px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+@media(max-width:560px){.task-hero{align-items:flex-start}.task-emblem{width:55px;height:63px;flex:0 0 55px}}
+
+/* ===================== Анимации и оформление ===================== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+::selection{background:#d9ad3e;color:#261b06}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#d9ad3e55;border-radius:9px}::-webkit-scrollbar-thumb:hover{background:#d9ad3e99}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#scrollbar{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#fff2b0,#d9ad3e);box-shadow:0 0 12px #d9ad3e;pointer-events:none}
+
+/* Шапка */
+header{overflow:hidden}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff7 50%,transparent 60%);transform:translateX(-130%);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{55%,100%{transform:translateX(130%)}}
+.brand{animation:rise .8s var(--ease) backwards}
+.head-actions button{transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.head-actions button:hover{background:#fff8d6;transform:translateY(-2px);box-shadow:0 6px 14px #0003}
+.head-actions button:active{transform:scale(.95)}
+
+/* Кнопка меню — три полоски */
+.iconbtn.mobile-nav{position:relative;z-index:1;width:46px;height:46px;padding:0;display:inline-grid;place-items:center;background:#2a1f0a1a;border:1px solid #6a4f1299;border-radius:13px;transition:background .25s,transform .3s var(--ease),box-shadow .25s}
+.iconbtn.mobile-nav:hover{background:#2a1f0a33;transform:scale(1.07);box-shadow:0 5px 16px #0003}
+.iconbtn.mobile-nav:active{transform:scale(.92)}
+.iconbtn.mobile-nav.open{background:#2a1f0a40;transform:rotate(90deg)}
+.burger{position:relative;display:block;width:22px;height:16px}
+.burger i{position:absolute;left:0;width:100%;height:3px;border-radius:3px;background:#281d06;transition:transform .4s var(--ease),opacity .25s,width .3s var(--ease),top .4s var(--ease)}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6.5px;width:68%}.burger i:nth-child(3){top:13px;width:84%}
+.iconbtn.mobile-nav:hover .burger i{width:100%}
+.iconbtn.open .burger i:nth-child(1){top:6.5px;transform:rotate(45deg)}
+.iconbtn.open .burger i:nth-child(2){opacity:0;transform:translateX(-12px)}
+.iconbtn.open .burger i:nth-child(3){top:6.5px;transform:rotate(-45deg)}
+
+/* Боковое меню */
+aside{visibility:hidden;box-shadow:0 0 0 #0000;transition:transform .5s var(--ease),box-shadow .5s,visibility 0s .5s}
+aside.open{visibility:visible;box-shadow:14px 0 60px #000b;transition:transform .5s var(--ease),box-shadow .5s,visibility 0s}
+#shade{display:block;opacity:0;visibility:hidden;backdrop-filter:blur(3px);transition:opacity .4s,visibility 0s .4s}
+#shade.open{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+aside.open .logo,aside.open .navbtn,aside.open .navlabel,aside.open .footer{animation:navIn .55s var(--ease) backwards;animation-delay:calc(var(--i,0)*45ms + 120ms)}
+@keyframes navIn{from{opacity:0;transform:translateX(-26px)}}
+.navbtn{position:relative;overflow:hidden;transition:background .25s,border-color .25s,color .25s,transform .3s var(--ease)}
+.navbtn.active{font-weight:700}
+.navbtn.active:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:linear-gradient(var(--gold2),var(--gold));box-shadow:0 0 10px var(--gold);animation:grow .4s var(--ease)}
+@keyframes grow{from{transform:scaleY(0)}}
+.crest{background-size:220% 220%;animation:crestShine 5s ease-in-out infinite}
+@keyframes crestShine{50%{background-position:100% 100%}}
+
+/* Герой */
+.hero-crest{font-weight:900;background:linear-gradient(145deg,#fff3bd,#e0b441 50%,#8f6a17);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:pop 1s var(--ease) backwards,floaty 4.5s ease-in-out 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+@keyframes floaty{50%{transform:translateY(-9px) scale(1.04)}}
+.hero-copy{animation:rise .9s var(--ease) .25s backwards}
+.hero:before{border-style:dashed;animation:orbit 16s linear infinite,glow 4s ease-in-out infinite}
+.hero:after{border-style:dotted;animation:orbit 11s linear infinite reverse}
+@keyframes glow{50%{box-shadow:0 0 48px #d9ad3e88,inset 0 0 32px #d9ad3e55}}
+.hero p{color:#c8b783}
+
+/* Появление страниц */
+.page>*{animation:rise .65s var(--ease) backwards}
+.page>*:nth-child(2){animation-delay:.07s}.page>*:nth-child(3){animation-delay:.14s}.page>*:nth-child(4){animation-delay:.21s}.page>*:nth-child(5){animation-delay:.28s}.page>*:nth-child(n+6){animation-delay:.34s}
+.grid3>.stat,.criteria-grid>.criteria{animation:rise .65s var(--ease) backwards}
+.grid3>.stat:nth-child(2),.criteria-grid>.criteria:nth-child(2){animation-delay:.1s}.grid3>.stat:nth-child(3),.criteria-grid>.criteria:nth-child(3){animation-delay:.2s}.grid3>.stat:nth-child(4),.criteria-grid>.criteria:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}}
+
+/* Карточки, плитки, теги */
+.card{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.card:hover{box-shadow:0 14px 34px #0006,0 0 0 1px #d9ad3e33,0 0 30px #d9ad3e14}
+.stat{transition:transform .35s var(--ease),border-color .3s,background .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-4px);border-color:#d9ad3e;background:#d9ad3e1f;box-shadow:0 10px 24px #0004}
+.criteria:hover{box-shadow:0 10px 24px #0004,0 0 20px #d9ad3e22}
+.tag{transition:transform .2s var(--ease)}.tag:hover{transform:scale(1.07)}
+.norm-emblem,.task-emblem{background-size:220% 220%;animation:crestShine 5s ease-in-out infinite}
+.task-card:hover{box-shadow:0 10px 26px #0005}
+.task-card.overdue{box-shadow:0 0 0 #e36e6200;animation:rise .65s var(--ease) backwards,alert 2.6s ease-in-out 1s infinite}
+@keyframes alert{50%{box-shadow:0 0 22px #e36e6233}}
+
+/* Кнопки и поля */
+.btn{position:relative;overflow:hidden;isolation:isolate;font-weight:800;transition:transform .3s var(--ease),filter .2s,box-shadow .3s}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#fff6 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s var(--ease)}
+.btn:hover:before{transform:translateX(130%)}
+.btn:hover{box-shadow:0 8px 20px #d9ad3e44}.btn.green:hover{box-shadow:0 8px 20px #65c58b44}.btn.red:hover{box-shadow:0 8px 20px #e36e6244}.btn.ghost:hover{box-shadow:0 8px 20px #d9ad3e22;border-color:#d9ad3e}
+.ripple{position:absolute;z-index:0;border-radius:50%;background:#fff6;transform:scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(3.2);opacity:0}}
+input,select,textarea{transition:border-color .25s,box-shadow .3s,background .25s}
+.field label{transition:color .25s}.field:focus-within label{color:var(--gold2)}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px #d9ad3e26,0 0 18px #d9ad3e22}
+.notice{animation:rise .45s var(--ease)}
+#toast{border-left:4px solid var(--gold);transform:translateY(26px) scale(.94);transition:opacity .35s,transform .5s var(--ease)}
+#toast.show{transform:none}
+
+/* Светлая тема — доработка контраста */
+body[data-theme="light"] .card h2,body[data-theme="light"] .stat b,body[data-theme="light"] .criteria b,body[data-theme="light"] .norm-person-head strong,body[data-theme="light"] .task-card h3{color:#8a6410}
+body[data-theme="light"] .card h3{color:#6b4f12}
+body[data-theme="light"] .eyebrow{color:#9a7414}
+body[data-theme="light"] .hero p{color:#7a6a3c}
+body[data-theme="light"] .norm-hero,body[data-theme="light"] .task-hero{background:radial-gradient(circle at 90% 20%,#d9ad3e30,transparent 38%),linear-gradient(120deg,#fff6d8,#f6ebc2)}
+body[data-theme="light"] .task-card{background:linear-gradient(115deg,#d9ad3e1c,#fffdf5);border-color:#d2c49a;border-left-color:var(--gold)}
+body[data-theme="light"] .task-card.overdue{border-left-color:var(--red)}
+body[data-theme="light"] .task-card p{color:var(--text)}
+body[data-theme="light"] .task-meta{border-top-color:#d2c49a}
+body[data-theme="light"] .criteria,body[data-theme="light"] .norm-person{border-color:#d2c49a;background:linear-gradient(145deg,#d9ad3e1c,#d9ad3e08)}
+body[data-theme="light"] .norm-metrics span{background:#d9ad3e14}
+body[data-theme="light"] .tag{color:#7a5a10;border-color:#c9a64e;background:#d9ad3e22}
+body[data-theme="light"] .tag.red{color:#a3342a;border-color:#d79a92;background:#e36e6218}
+body[data-theme="light"] .tag.green{color:#1f6b3f;border-color:#7cbf98;background:#65c58b20}
+body[data-theme="light"] .notice{border-color:#c9a64e;background:#d9ad3e18}
+body[data-theme="light"] .notice.error{color:#a3342a;border-color:#d79a92;background:#e36e6214}
+body[data-theme="light"] .notice.success{color:#1f6b3f;border-color:#7cbf98;background:#65c58b1a}
+body[data-theme="light"] th{color:#7a5a10}body[data-theme="light"] th,body[data-theme="light"] td{border-bottom-color:#d2c49a}
+body[data-theme="light"] .navbtn:hover,body[data-theme="light"] .navbtn.active{color:#7a5a10;background:#d9ad3e28}
+body[data-theme="light"] .navlabel{color:#8a7a4a}body[data-theme="light"] .footer{color:#8a7a4a}
+body[data-theme="light"] .empty{border-color:#c9b988}
+body[data-theme="light"] #toast{background:#fffdf5}
+body[data-theme="light"] .btn.ghost{color:#2a210e;border-color:#c9a64e}
+body[data-theme="light"] .progress{background:#e6dcb8}
+
+@media(prefers-reduced-motion:reduce){#scrollbar{transition:none}}
+
+/* ===================== Панель руководства ===================== */
+body.admin-dash .hero{display:none}
+body.admin-dash .layout{max-width:1280px}
+.ad-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.ad-ava{position:relative;width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#2a1d05;background:linear-gradient(145deg,#ffe99b,#b8861c);box-shadow:0 0 0 3px #d9ad3e33,0 0 22px #d9ad3e55}
+.ad-top .ad-ava:after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--bg);animation:pulseDot 2s infinite}
+.ad-ava.sm{width:36px;height:36px;flex-basis:36px;font-size:15px;box-shadow:0 0 0 2px #d9ad3e33}
+@keyframes pulseDot{from{box-shadow:0 0 0 0 #65c58b99}to{box-shadow:0 0 0 9px #65c58b00}}
+.ad-hello{flex:1;min-width:190px}.ad-hello b{display:block;font-size:18px}.ad-hello span{color:var(--muted);font-size:13px}
+.ad-clock{padding:9px 16px;border:1px solid var(--line);border-radius:30px;background:#d9ad3e14;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ad-banner{position:relative;overflow:hidden;min-height:195px;border:1px solid #8e6a20;border-radius:18px;margin-bottom:14px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#f6edcf;background:radial-gradient(circle at 78% 30%,#d9ad3e55,transparent 42%),radial-gradient(circle at 10% 125%,#d9ad3e33,transparent 50%),linear-gradient(120deg,#2b2110,#120f07);box-shadow:var(--shadow)}
+.ad-banner .sky{position:absolute;right:0;bottom:0;width:60%;height:80%;opacity:.3;pointer-events:none;animation:rise 1.4s var(--ease) .3s backwards}
+.ad-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#f7d87926 50%,transparent 60%);transform:translateX(-130%);animation:sweep 8s ease-in-out infinite;pointer-events:none}
+.ad-title,.ad-quote{position:relative;z-index:1}
+.ad-title h1{margin:0;font-size:clamp(36px,6vw,66px);line-height:1;font-weight:900;font-style:italic;letter-spacing:-1px;text-shadow:0 4px 24px #0008}
+.ad-title h1 span{background:linear-gradient(90deg,#b88a1f,#ffe99b,#c99d2e);background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;animation:shine 5s linear infinite}
+.ad-title p{margin:10px 0 0;font-size:clamp(14px,2vw,19px);font-weight:600}
+.ad-title i{display:block;width:72px;height:4px;border-radius:4px;margin-top:13px;background:linear-gradient(90deg,var(--gold2),var(--gold));box-shadow:0 0 12px var(--gold);animation:grow2 1s var(--ease) .5s backwards}
+@keyframes grow2{from{width:0}}
+.ad-quote{max-width:300px;text-align:right;font-style:italic;font-size:17px;font-weight:600;animation:rise .9s var(--ease) .4s backwards}
+.ad-quote small{display:block;margin-top:8px;font-size:11px;font-style:normal;opacity:.7}
+.ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.ad-stat{position:relative;overflow:hidden;min-height:116px;padding:16px 18px 40px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#d9ad3e1c,#d9ad3e08);display:flex;gap:14px;align-items:flex-start;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}
+.ad-stat:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 28px #0004,0 0 24px #d9ad3e1f}
+.ad-ico{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#ffe99b33,#d9ad3e1c);border:1px solid #d9ad3e66}
+.ad-stat b{display:block;font-size:34px;line-height:1.05;color:var(--gold2)}
+.ad-stat .l{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.ad-up{position:absolute;right:14px;top:14px;font-style:normal;font-size:12px;font-weight:700;color:var(--green)}.ad-up.down{color:var(--red)}
+.ad-spark{position:absolute;left:0;bottom:0;width:100%;height:46px;pointer-events:none}
+.ad-spark path:last-child{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.7s var(--ease) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ad-grid{display:grid;grid-template-columns:1.5fr 1.1fr .85fr;gap:14px;align-items:start}.ad-grid .card{margin-bottom:0}
+.ad-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.ad-head h2{margin:0;font-size:17px}
+.ad-link{background:none;border:0;padding:3px 0;color:var(--gold2);font:inherit;font-size:12px;cursor:pointer;transition:transform .25s var(--ease)}.ad-link:hover{transform:translateX(4px);text-decoration:underline}
+.ad-item{display:flex;align-items:center;gap:12px;padding:11px 6px;border-top:1px solid #55452266;border-radius:8px;transition:background .25s,transform .3s var(--ease)}.ad-head+.ad-item{border-top:0}.ad-item:hover{background:#d9ad3e12;transform:translateX(3px)}
+.ad-thumb{width:56px;height:44px;flex:0 0 56px;border-radius:10px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#d9ad3e44,#d9ad3e11);border:1px solid #d9ad3e55}
+.ad-item h4{margin:4px 0 2px;font-size:14px}.ad-item p{margin:0;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ad-meta{margin-left:auto;text-align:right;font-size:11px;line-height:1.55;color:var(--muted);white-space:nowrap}
+.ad-rank{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:700;background:#d9ad3e26;border:1px solid #d9ad3e66;color:var(--gold2)}.ad-rank.top{background:linear-gradient(90deg,#f7d879,#d9ad3e);color:#2a1d05;border-color:#f7d879}
+.ad-dot{display:inline-block;width:9px;height:9px;flex:0 0 9px;margin-left:auto;border-radius:50%;background:#7c6d45}.ad-dot.on{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulseDot 2.4s infinite}
+.ad-act{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:10px;margin:0 0 9px;padding:12px 14px;border:1px solid #76602e;border-radius:11px;background:#d9ad3e14;color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;transition:transform .3s var(--ease),background .25s,border-color .25s,box-shadow .3s}
+.ad-act:last-child{margin-bottom:0}
+.ad-act:hover{transform:translateX(5px);border-color:var(--gold);background:#d9ad3e26;box-shadow:0 6px 18px #d9ad3e22}
+.ad-act.primary{background:linear-gradient(180deg,#e5bd55,#a97b1b);color:#211704;border-color:#b78a25}.ad-act.primary:hover{background:linear-gradient(180deg,#f2cb64,#b38220)}
+.ad-badge{margin-left:auto;min-width:22px;padding:1px 8px;border-radius:20px;background:var(--red);color:#fff;font-size:11px;text-align:center}
+.ad-foot{margin-top:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px;border:1px solid #8e6a20;border-radius:15px;color:#f6edcf;background:radial-gradient(circle at 15% 50%,#d9ad3e33,transparent 40%),linear-gradient(110deg,#33270f,#17130b);box-shadow:var(--shadow)}
+.ad-chip{display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #5d4a27;border-radius:11px;background:#0005;font-size:13px}.ad-chip .ad-dot{margin:0}
+body[data-theme="light"] .ad-item{border-top-color:#d2c49a}
+body[data-theme="light"] .ad-stat b,body[data-theme="light"] .ad-link{color:#8a6410}
+body[data-theme="light"] .ad-rank{color:#7a5a10}body[data-theme="light"] .ad-rank.top{color:#2a1d05}
+body[data-theme="light"] .ad-act{border-color:#c9a64e}body[data-theme="light"] .ad-act.primary{color:#211704}
+@media(max-width:1100px){.ad-grid{grid-template-columns:1fr 1fr}.ad-grid>:first-child{grid-column:1/-1}}
+@media(max-width:900px){.ad-stats{grid-template-columns:1fr 1fr}.ad-banner{flex-direction:column;align-items:flex-start;padding:26px 22px}.ad-quote{text-align:left}}
+@media(max-width:700px){.ad-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.ad-stats{grid-template-columns:1fr}.ad-thumb{display:none}}
+@media(prefers-reduced-motion:reduce){.ad-spark path:last-child{stroke-dashoffset:0}}
+
+</style> </head> <body> <div id="scrollbar"></div> <canvas id="particles"></canvas> <header> <button class="iconbtn mobile-nav" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span class="burger"><i></i><i></i><i></i></span></button> <div class="brand">🛡️ УЦП УМВД<small id="userStatus">Не авторизован</small></div> <div class="head-actions"><button id="themeBtn" title="Сменить тему">◐ Тема</button></div> </header> <div id="shade"></div> <div class="layout"> <aside id="sidebar"> <div class="logo"><div class="crest">У</div><div><strong>УЦП УМВД</strong><small>Система учёта и отчётности</small></div></div> <div class="navlabel">Рабочий стол</div>
+<button class="navbtn active" data-page="dashboard">🏠 Главная</button>
+<button class="navbtn" data-page="submit">📝 Подача отчёта</button>
+<button class="navbtn" data-page="norm">📊 Еженедельная норма</button>
+<div class="navlabel">Работа состава</div>
+<button class="navbtn" data-page="tasks">📌 Задачи и поручения</button>
+<button class="navbtn" data-page="staff">👥 Сотрудники</button>
+<button class="navbtn adminonly" data-page="apps">📨 Заявки на вступление</button>
+<div class="navlabel">Руководство и доступ</div>
+<button class="navbtn" data-page="register">🪪 Регистрация</button>
+<button class="navbtn" data-page="login">🛡️ Панель руководства</button>
+<button class="navbtn adminonly" data-page="settings">⚙️ Настройки</button>
+<button class="navbtn" id="logoutBtn" style="display:none">Выйти из панели</button>
+<div class="footer">УЦП УМВД · Учёт · Отчётность · Заявки</div> </aside> <div id="main"> <section class="hero"><div class="hero-crest">У</div><div class="hero-copy"><h1>УЦП УМВД</h1><p> Учёт · Отчётность · Заявки · Контроль </p></div></section> <main id="app"></main> </div> </div> <div id="toast"></div> <script>
+"use strict";
+const KEYS={db:"ucp_umvd_database_v2",theme:"ucp_umvd_theme_v2",admin:"ucp_umvd_admin_v2",me:"ucp_umvd_me_v2"};
+const ADMIN_CODE="1243",REG_PASS="4444";
+const RANKS=["Рядовой","Младший сержант","Сержант","Старшина","Прапорщик","Младший лейтенант","Лейтенант","Старший лейтенант","Капитан","Майор","Подполковник","Полковник","Генерал-Майор"];
+const ROLES=["Инструктор","Старший инструктор","Начальник УЦП","Заместитель УЦП","Руководство"];
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("en-CA");
+const addDays=(d,n)=>{let x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("en-CA")};
+const fmt=d=>d?d.split("-").reverse().join("."):"—";
+try{localStorage.removeItem(KEYS.admin)}catch(e){}
+let db=loadDB(),page="dashboard",admin=sessionStorage.getItem(KEYS.admin)==="1",me=localStorage.getItem(KEYS.me)||"",editing=null,from=weekStart(),to=addDays(weekStart(),6),norm=Number(db.settings.norm)||5,subs=[{t:"",u:""}],reportPreview="";
+let draft={};
+function weekStart(){let d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toLocaleDateString("en-CA")}
+function loadDB(){try{return JSON.parse(localStorage.getItem(KEYS.db))||{staff:{},apps:{},reports:{},settings:{norm:5}}}catch(e){return {staff:{},apps:{},reports:{},settings:{norm:5}}}}
+function saveDB(){localStorage.setItem(KEYS.db,JSON.stringify(db))}
+if(!db.activities)db.activities={};if(!db.tasks)db.tasks={};
+function id(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function menu(o){let s=$("#sidebar"),sh=$("#shade"),b=$("#menuBtn"),open=o===undefined?!s.classList.contains("open"):o;s.classList.toggle("open",open);sh.classList.toggle("open",open);b.classList.toggle("open",open);b.setAttribute("aria-expanded",open);b.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню")}
+function setPage(p){if(["apps","settings"].includes(p)&&!admin){toast("Нужен код доступа руководства");p="login"}page=p;editing=null;menu(false);render();scrollTo({top:0,behavior:"smooth"})}
+function isAdmin(){return admin}
+function staffList(){return Object.entries(db.staff).sort((a,b)=>RANKS.indexOf(b[1].rank)-RANKS.indexOf(a[1].rank))}
+function findStaff(n){return Object.entries(db.staff).find(([,s])=>s.nick.toLowerCase()===String(n).trim().toLowerCase())}
+function linksCount(n){return Object.values(db.reports).filter(r=>r.nick.toLowerCase()===n.toLowerCase()&&r.from===from&&r.to===to).reduce((a,r)=>a+(r.links||[]).length,0)}
+function reportText(r){let links=(r.links||[]).map((l,i)=>`${i+1}. ${l}`).join("\n")||"—";return `Я, ${r.role||"сотрудник"} УЦП при УМВД ${r.rank||""} ${r.fio||""} (${r.nick||""}), ниже прилагаю свою еженедельную отчётность о проделанной работе за период от ${fmt(r.from)} по ${fmt(r.to)}.\n\n${r.desc?"Описание проделанной работы:\n"+r.desc+"\n\n":""}Проделанная работа (ссылки):\n${links}\n\n${r.comment?"Общий комментарий: "+r.comment+"\n\n":""}Дата: ${fmt(r.date||today())}`}
+function headerStatus(){document.querySelectorAll(".adminonly").forEach(b=>b.style.display=admin?"":"none");document.body.classList.toggle("admin-dash",admin&&page==="dashboard");$("#userStatus").textContent=(admin?"Режим руководства · ":"")+(me||"Не авторизован");$("#logoutBtn").style.display=admin?"flex":"none";document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page))}
+function shell(content){$("#app").innerHTML=`<div class="page">${content}</div>`}
+function nav(){document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>setPage(b.dataset.page));$("#logoutBtn").onclick=()=>{admin=false;sessionStorage.setItem(KEYS.admin,"0");toast("Вы вышли из панели руководства");setPage("dashboard")};$("#menuBtn").onclick=()=>menu();$("#shade").onclick=()=>menu(false);addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});document.querySelectorAll("#sidebar .navbtn,#sidebar .navlabel,#sidebar .footer").forEach((e,i)=>e.style.setProperty("--i",i));$("#themeBtn").onclick=()=>{let t=document.body.dataset.theme==="light"?"dark":"light";document.body.dataset.theme=t;localStorage.setItem(KEYS.theme,t)}}
+function dashboard(){if(admin)return adminDash();let staff=staffList(),apps=Object.values(db.apps).filter(a=>a.status==="new").length,reports=Object.values(db.reports).filter(r=>r.from===from&&r.to===to).length;let totalLinks=Object.values(db.reports).filter(r=>r.from===from&&r.to===to).reduce((a,r)=>a+(r.links||[]).length,0),openTasks=Object.values(db.tasks||{}).filter(t=>t.status!=="done"&&(admin||t.assignee.toLowerCase()===me.toLowerCase())).length;
+shell(`<div class="grid3"><div class="stat"><b>${staff.length}</b><span>Сотрудников в составе</span></div><div class="stat"><b>${apps}</b><span>Новых заявок</span></div><div class="stat"><b>${reports}</b><span>Отчётов за неделю</span></div><div class="stat"><b>${openTasks}</b><span>Активных задач</span></div></div> <div class="card"><h2>Добро пожаловать в УЦП УМВД</h2><p class="muted">Единая панель учёта сотрудников, еженедельной отчётности и заявок на вступление.</p><div class="actions"><button class="btn" data-go="submit">📝 Подать отчёт</button><button class="btn ghost" data-go="norm">📊 Посмотреть норму</button><button class="btn ghost" data-go="staff">👥 Состав</button><button class="btn ghost" data-go="tasks">📌 Задачи</button></div></div> <div class="card"><h2>Сводка за ${fmt(from)} — ${fmt(to)}</h2><div class="grid2"><div><div class="muted small">Норма ссылок на сотрудника</div><strong style="font-size:25px;color:var(--gold2)">${norm}</strong></div><div><div class="muted small">Всего приложено ссылок</div><strong style="font-size:25px;color:var(--gold2)">${totalLinks}</strong></div></div><p class="muted small">Выберите нужный раздел в меню. Для управления составом и заявками войдите в панель руководства.</p></div>`);
+$$("[data-go]").forEach(b=>b.onclick=()=>setPage(b.dataset.go))}
+function $$ (s){return [...document.querySelectorAll(s)]}
+function submitPage(){let f=(findStaff(me)||[null,{}])[1];shell(`<div class="card"><h2>📝 Подать еженедельный отчёт</h2><p class="muted small">Период отчёта: ${fmt(from)} — ${fmt(to)}. Изменить период можно в разделе «Еженедельная норма».</p> <div class="field"><label>ФИО</label><input id="s_f" value="${esc(draft.fio??f.fio??"")}" placeholder="Введите ФИО"></div> <div class="grid2"><div class="field"><label>Должность</label><select id="s_o">${options(ROLES,draft.role||f.role||ROLES[0])}</select></div><div class="field"><label>Звание</label><select id="s_r">${options(RANKS,draft.rank||f.rank||RANKS[0])}</select></div></div> <div class="field"><label>Описание проделанной работы</label><textarea id="s_d" placeholder="Кратко опишите выполненную работу">${esc(draft.desc||"")}</textarea></div> <div class="field"><label>Ссылки по подразделам</label><div id="subLinks">${subs.map((x,i)=>subHTML(x,i)).join("")}</div></div> <div class="actions"><button class="btn ghost" id="addSub">＋ Добавить подраздел</button><button class="btn green" id="sendReport">📤 Отправить отчёт</button></div><div id="previewArea"></div></div>`);
+$("#addSub").onclick=()=>{readSubs();subs.push({t:"",u:""});submitPage()};
+$("#subLinks").onclick=e=>{let b=e.target.closest("[data-remove]");if(b){readSubs();subs.splice(+b.dataset.remove,1);if(!subs.length)subs=[{t:"",u:""}];submitPage()}};
+$("#sendReport").onclick=()=>{readSubs();let fio=$("#s_f").value.trim(),links=subs.filter(x=>x.u.trim()).map(x=>(x.t.trim()?x.t.trim()+": ":"")+x.u.trim());if(!fio)return toast("Введите ФИО");if(!links.length)return toast("Добавьте хотя бы одну ссылку");let st=staffList().find(([,s])=>s.fio.toLowerCase()===fio.toLowerCase());let r={nick:st?st[1].nick:(me||fio),fio,rank:$("#s_r").value,role:$("#s_o").value,desc:$("#s_d").value.trim(),links,from,to,date:today(),created:Date.now()};db.reports[id()]=r;saveDB();toast("Отчёт успешно сохранён");subs=[{t:"",u:""}];draft={};setPage("norm")};
+}
+function subHTML(x,i){return `<div class="subrow"><input class="subTitle" placeholder="Подраздел" value="${esc(x.t)}"><input class="subUrl" placeholder="Ссылка https://..." value="${esc(x.u)}"><button class="btn red sm" data-remove="${i}" aria-label="Удалить подраздел" title="Удалить подраздел">✕</button></div>`}
+function readSubs(){if($("#s_f"))draft={fio:$("#s_f").value,role:$("#s_o").value,rank:$("#s_r").value,desc:$("#s_d").value};subs=$$(".subrow").map(r=>({t:r.querySelector(".subTitle").value,u:r.querySelector(".subUrl").value}))}
+function options(arr,v){return arr.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x)}</option>`).join("")}
+function normPage(){
+shell(`<div class="card norm-hero"><div class="norm-emblem">У</div><div><div class="eyebrow">ТРЕБОВАНИЯ К СОСТАВУ</div><h2>Еженедельная норма</h2><p class="muted">Обязательные показатели активности сотрудников УЦП УМВД.</p></div></div>
+<div class="card"><h2>Нормативы на неделю</h2><div class="criteria-grid">
+<div class="criteria"><b>07</b><span>Лекций в неделю</span></div>
+<div class="criteria"><b>03</b><span>Тренировки в неделю</span></div>
+<div class="criteria"><b>03</b><span>Экзамена в неделю</span></div>
+<div class="criteria"><b>2 ч.</b><span>Игры ежедневно</span></div>
+</div></div>`);
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Скопировано")}catch(e){toast("Не удалось скопировать автоматически")}}
+function staffPage(){let content=staffList().map(([i,s])=>staffCard(i,s)).join("")||'<div class="empty">Список сотрудников пуст. После принятия заявок сотрудники появятся здесь.</div>';
+shell(`<div class="card"><h2>👥 Сотрудники</h2><p class="muted small">${admin?"Управление составом, званиями, должностями и дисциплинарными отметками.":"Просмотр действующего состава. Редактирование доступно руководству."}</p>${admin?'<button class="btn green" id="addStaff">＋ Добавить сотрудника</button><div id="newStaff"></div>':""}</div>${content}`);
+if(admin)$("#addStaff").onclick=()=>{$("#newStaff").innerHTML=staffForm("new",{nick:"",fio:"",rank:RANKS[0],role:ROLES[0],points:0,warns:[],reprs:[]});bindStaffForm("new")};
+$$("[data-edit-staff]").forEach(b=>b.onclick=()=>{let i=b.dataset.editStaff;let holder=$("#staffForm_"+CSS.escape(i));holder.innerHTML=staffForm(i,db.staff[i]);bindStaffForm(i)});
+$$("[data-point]").forEach(b=>b.onclick=()=>{let [i,n]=b.dataset.point.split("|");db.staff[i].points=(Number(db.staff[i].points)||0)+Number(n);saveDB();render()});
+$$("[data-delete-staff]").forEach(b=>b.onclick=()=>{if(confirm("Удалить сотрудника из состава?")){delete db.staff[b.dataset.deleteStaff];saveDB();render()}});
+}
+function staffCard(i,s){return `<div class="card"><b>${esc(s.nick)}</b> <span class="muted">${esc(s.fio)}</span><div style="margin:7px 0"><span class="tag">${esc(s.role)}</span><span class="tag">${esc(s.rank)}</span><span class="tag">Баллы: ${Number(s.points)||0}</span><span class="tag">Предупреждения: ${(s.warns||[]).length}</span><span class="tag">Выговоры: ${(s.reprs||[]).length}</span></div>${(s.warns||[]).length?`<div class="small" style="color:#e6c66f">⚠️ ${s.warns.map(esc).join(" · ")}</div>`:""}${(s.reprs||[]).length?`<div class="small" style="color:var(--red)">⛔ ${s.reprs.map(esc).join(" · ")}</div>`:""}${admin?`<div class="actions"><button class="btn ghost sm" data-point="${i}|1">＋1 балл</button><button class="btn ghost sm" data-point="${i}|-1">−1 балл</button><button class="btn sm" data-edit-staff="${i}">Редактировать</button><button class="btn red sm" data-delete-staff="${i}">Удалить</button></div><div id="staffForm_${esc(i)}"></div>`:""}</div>`}
+function staffForm(i,s){return `<div class="card" style="margin-top:12px"><h3>${i==="new"?"Новый сотрудник":"Редактирование сотрудника"}</h3><div class="grid2"><div class="field"><label>Никнейм</label><input id="sf_n" value="${esc(s.nick)}"></div><div class="field"><label>ФИО</label><input id="sf_f" value="${esc(s.fio)}"></div><div class="field"><label>Звание</label><select id="sf_r">${options(RANKS,s.rank)}</select></div><div class="field"><label>Должность</label><select id="sf_o">${options(ROLES,s.role)}</select></div><div class="field"><label>Баллы</label><input id="sf_p" type="number" value="${Number(s.points)||0}"></div></div><div class="field"><label>Предупреждения — каждое с новой строки</label><textarea id="sf_w">${esc((s.warns||[]).join("\n"))}</textarea></div><div class="field"><label>Выговоры — каждый с новой строки</label><textarea id="sf_v">${esc((s.reprs||[]).join("\n"))}</textarea></div><div class="actions"><button class="btn green" id="saveStaff">Сохранить</button><button class="btn ghost" id="cancelStaff">Отмена</button></div></div>`}
+function bindStaffForm(i){$("#saveStaff").onclick=()=>{let s={nick:$("#sf_n").value.trim(),fio:$("#sf_f").value.trim(),rank:$("#sf_r").value,role:$("#sf_o").value,points:Number($("#sf_p").value)||0,warns:$("#sf_w").value.split("\n").map(x=>x.trim()).filter(Boolean),reprs:$("#sf_v").value.split("\n").map(x=>x.trim()).filter(Boolean)};if(!s.nick||!s.fio)return toast("Заполните ник и ФИО");if(i==="new"&&findStaff(s.nick))return toast("Такой ник уже существует");db.staff[i==="new"?id():i]=s;saveDB();toast("Данные сотрудника сохранены");render()};$("#cancelStaff").onclick=()=>render()}
+function appsPage(){if(!admin){shell(`<div class="card"><h2>📨 Заявки</h2><div class="notice">Раздел доступен руководству. Подать заявку можно через раздел «Регистрация».</div></div>`);return}
+let list=Object.entries(db.apps).sort((a,b)=>b[1].created-a[1].created).map(([i,a])=>a.status==="new"?`<div class="card"><b>${esc(a.nick)}</b> <span class="muted">${esc(a.fio)}</span><div class="muted small">Желаемое звание: ${esc(a.rank)}</div><div class="grid2"><div class="field"><label>Выдать звание</label><select id="ar_${i}">${options(RANKS,a.rank)}</select></div><div class="field"><label>Выдать должность</label><select id="ao_${i}">${options(ROLES,ROLES[0])}</select></div></div><div class="actions"><button class="btn green" data-accept="${i}">✅ Принять</button><button class="btn red" data-reject="${i}">Отклонить</button></div></div>`:`<div class="card"><b>${esc(a.nick)}</b> — <span class="${a.status==="ok"?"tag green":"tag red"}">${a.status==="ok"?"принята":"отклонена"}</span><button class="btn ghost sm" data-remove-app="${i}">Убрать</button></div>`).join("");
+shell(`<div class="card"><h2>📨 Заявки на вступление</h2><p class="muted small">Рассмотрите заявку и назначьте сотруднику звание и должность.</p></div>${list||'<div class="empty">Заявок пока нет.</div>'}`);
+$$("[data-accept]").forEach(b=>b.onclick=()=>{let i=b.dataset.accept,a=db.apps[i];db.staff[id()]={nick:a.nick,fio:a.fio,rank:$("#ar_"+i).value,role:$("#ao_"+i).value,points:0,warns:[],reprs:[]};a.status="ok";saveDB();toast("Заявка принята, сотрудник добавлен");render()});
+$$("[data-reject]").forEach(b=>b.onclick=()=>{db.apps[b.dataset.reject].status="no";saveDB();render()});
+$$("[data-remove-app]").forEach(b=>b.onclick=()=>{delete db.apps[b.dataset.removeApp];saveDB();render()});
+}
+
+function tasksPage(){
+ if(!db.tasks)db.tasks={};
+ let all=Object.entries(db.tasks).sort((a,b)=>(b[1].created||0)-(a[1].created||0));
+ let visible=admin?all:all.filter(([,t])=>t.assignee.toLowerCase()===me.toLowerCase());
+ let list=visible.map(([key,t])=>{
+  let status=t.status==="done"?"Выполнена":t.status==="progress"?"В работе":"Новая";
+  let color=t.status==="done"?"green":t.status==="progress"?"":"red";
+  let overdue=t.status!=="done"&&t.due&&t.due<today();
+  return `<div class="task-card ${overdue?"overdue":""}">
+   <div class="task-top"><div><span class="tag ${t.priority==="Срочно"?"red":t.priority==="Низкий приоритет"?"":"green"}">${esc(t.priority||"Обычная")}</span> <span class="tag ${color}">${status}</span>${overdue?'<span class="tag red">Просрочена</span>':""}</div><span class="muted small">${fmt(t.createdDate||today())}</span></div>
+   <h3>${esc(t.title)}</h3><p>${esc(t.description||"Без описания")}</p>
+   <div class="task-meta"><span>👤 Исполнитель: <b>${esc(t.assignee)}</b></span><span>📅 Срок: <b>${fmt(t.due)}</b></span></div>
+   ${t.note?`<div class="notice">Комментарий руководства: ${esc(t.note)}</div>`:""}
+   <div class="actions">${!admin?`<button class="btn sm" data-task-status="${key}" data-status="progress" ${t.status==="progress"?"disabled":""}>Взять в работу</button><button class="btn green sm" data-task-status="${key}" data-status="done" ${t.status==="done"?"disabled":""}>Отметить выполненной</button>`:`<button class="btn ghost sm" data-task-status="${key}" data-status="new">Вернуть в новые</button><button class="btn sm" data-task-status="${key}" data-status="progress">В работе</button><button class="btn green sm" data-task-status="${key}" data-status="done">Выполнена</button><button class="btn red sm" data-task-delete="${key}">Удалить</button>`}</div>
+  </div>`;
+ }).join("");
+ shell(`<div class="card task-hero"><div class="task-emblem">П</div><div><div class="eyebrow">ЕДИНАЯ СИСТЕМА ПОРУЧЕНИЙ</div><h2>Задачи и поручения</h2><p class="muted">${admin?"Создавайте задания и контролируйте выполнение сотрудниками.":"Здесь отображаются поручения, назначенные именно вам."}</p></div></div>
+ ${admin?`<div class="card"><h2>➕ Создать задачу для сотрудника</h2><div class="field"><label>Название задачи</label><input id="taskTitle" maxlength="90" placeholder="Например: Провести лекцию для состава"></div><div class="field"><label>Описание и требования</label><textarea id="taskDesc" placeholder="Опишите, что нужно сделать и какой результат ожидается"></textarea></div><div class="grid2"><div class="field"><label>Назначить сотруднику</label><select id="taskAssignee">${staffList().map(([,s])=>`<option value="${esc(s.nick)}">${esc(s.nick)}</option>`).join("")}</select></div><div class="field"><label>Срок выполнения</label><input id="taskDue" type="date" value="${addDays(today(),1)}"></div><div class="field"><label>Приоритет</label><select id="taskPriority"><option>Обычная</option><option>Срочно</option><option>Низкий приоритет</option></select></div><div class="field"><label>Комментарий руководства</label><input id="taskNote" placeholder="Необязательно"></div></div><button class="btn" id="createTask">📌 Опубликовать поручение</button><div id="taskMsg" class="muted small"></div></div>`:""}
+ <div class="card"><h2>${admin?"📋 Все поручения состава":"📌 Мои задачи"}</h2>${list||'<div class="empty">Поручений пока нет. Когда руководство назначит вам задачу, она появится здесь.</div>'}</div>
+ ${admin?`<div class="card"><h2>💡 Полезно для руководства</h2><p class="muted small">Назначайте конкретного исполнителя, указывайте понятный результат и срок. Сотрудник сможет отметить задачу как взятую в работу или выполненную. Проверяйте завершённые задачи перед закрытием.</p></div>`:`<div class="card"><h2>ℹ️ Как работать с поручениями</h2><p class="muted small">Нажмите «Взять в работу», когда приступили. После выполнения отметьте задачу как завершённую. Если срок не подходит или описание непонятно, свяжитесь с руководством.</p></div>`}`);
+ if(admin){
+  $("#createTask").onclick=()=>{
+   let title=$("#taskTitle").value.trim(),assignee=$("#taskAssignee").value;
+   if(!title)return toast("Введите название задачи");
+   if(!assignee)return toast("Сначала добавьте сотрудников в состав");
+   let key=id();db.tasks[key]={title,description:$("#taskDesc").value.trim(),assignee,due:$("#taskDue").value,priority:$("#taskPriority").value,note:$("#taskNote").value.trim(),status:"new",created:Date.now(),createdDate:today()};
+   saveDB();toast("Поручение опубликовано");render();
+  };
+ }
+ $$("[data-task-status]").forEach(b=>b.onclick=()=>{
+  let t=db.tasks[b.dataset.taskStatus];if(!t)return;
+  if(!admin&&t.assignee.toLowerCase()!==me.toLowerCase())return toast("Это поручение назначено другому сотруднику");
+  t.status=b.dataset.status;t.updated=Date.now();saveDB();toast("Статус задачи обновлён");render();
+ });
+ $$("[data-task-delete]").forEach(b=>b.onclick=()=>{
+  if(confirm("Удалить это поручение?")){delete db.tasks[b.dataset.taskDelete];saveDB();render()}
+ });
+}
+function registerPage(){shell(`<div class="card"><h2>🪪 Регистрация сотрудника</h2><p class="muted small">Заполните данные. После отправки заявка поступит руководству на рассмотрение.</p><div class="field"><label>Никнейм</label><input id="reg_n" placeholder="Ваш игровой ник"></div><div class="field"><label>ФИО</label><input id="reg_f" placeholder="Фамилия Имя Отчество"></div><div class="field"><label>Желаемое звание</label><select id="reg_r">${RANKS.map(r=>`<option value="${esc(r)}">${esc(r==="Рядовой"?"Рядовой — 21.000 ₽":r)}</option>`).join("")}</select></div><div class="field"><label>Пароль регистрации</label><input id="reg_p" type="password" placeholder="Введите код регистрации"></div><button class="btn" id="sendApp">Отправить заявку</button><div id="regMsg"></div></div>`);
+$("#sendApp").onclick=()=>{let n=$("#reg_n").value.trim(),f=$("#reg_f").value.trim();if($("#reg_p").value!==REG_PASS)return $("#regMsg").innerHTML='<div class="notice error">Неверный пароль регистрации.</div>';if(!n||!f)return $("#regMsg").innerHTML='<div class="notice error">Заполните никнейм и ФИО.</div>';if(findStaff(n)||Object.values(db.apps).some(a=>a.nick.toLowerCase()===n.toLowerCase()&&a.status==="new"))return $("#regMsg").innerHTML='<div class="notice error">Такой ник уже есть в составе или среди заявок.</div>';db.apps[id()]={nick:n,fio:f,rank:$("#reg_r").value,status:"new",created:Date.now()};me=n;localStorage.setItem(KEYS.me,me);saveDB();$("#regMsg").innerHTML='<div class="notice success">✅ Заявка отправлена. Ожидайте решения руководства.</div>';headerStatus()};
+}
+function loginPage(){shell(`<div class="card" style="max-width:520px;margin:0 auto"><h2>🛡️ Вход в панель руководства</h2><p class="muted small">Введите код доступа для управления сотрудниками, заявками и отчётами.</p>${admin?'<div class="notice success">Режим руководства уже активен.</div><button class="btn red" id="exitAdmin">Выйти из панели</button>':`<div class="field"><label>Код доступа</label><input id="adminCode" type="password" placeholder="Введите код" autocomplete="off"></div><button class="btn" id="loginAdmin">Войти</button><div id="loginMsg"></div>`}</div>`);
+if(admin)$("#exitAdmin").onclick=()=>{$("#logoutBtn").click()};else{$("#loginAdmin").onclick=()=>{if($("#adminCode").value===ADMIN_CODE){admin=true;sessionStorage.setItem(KEYS.admin,"1");toast("Доступ к панели открыт");setPage("dashboard")}else $("#loginMsg").innerHTML='<div class="notice error">Неверный код доступа.</div>'};$("#adminCode").onkeydown=e=>{if(e.key==="Enter")$("#loginAdmin").click()}}}
+function settingsPage(){shell(`<div class="card"><h2>⚙️ Настройки системы</h2><div class="notice">Данные сохраняются в памяти браузера на этом устройстве. Для общей базы между разными устройствами потребуется подключить Firebase и настроить серверные правила доступа.</div><p><b>Пароль регистрации:</b> используется код регистрации.</p><p><b>Панель руководства:</b> отдельный код доступа.</p><p><b>Текущая норма:</b> ${norm} ссылок в неделю.</p>${admin?`<div class="actions"><button class="btn red" id="clearReports">Очистить все отчёты</button><button class="btn red" id="clearAll">Сбросить все данные сайта</button></div>`:""}</div>`);
+if(admin){$("#clearReports").onclick=()=>{if(confirm("Удалить все отчёты?")){db.reports={};saveDB();render()}};$("#clearAll").onclick=()=>{if(confirm("ВНИМАНИЕ: удалить сотрудников, заявки, отчёты и настройки?")){db={staff:{},apps:{},reports:{},activities:{},tasks:{},settings:{norm:5}};norm=5;saveDB();render()}}}}
+function render(){headerStatus();({dashboard,submit:submitPage,norm:normPage,staff:staffPage,apps:appsPage,tasks:tasksPage,register:registerPage,login:loginPage,settings:settingsPage}[page]||dashboard)();animateNumbers()}
+nav();let theme=localStorage.getItem(KEYS.theme);if(theme)document.body.dataset.theme=theme;render();
+// Decorative floating particles
+(()=>{let c=$("#particles"),ctx=c.getContext("2d"),w,h,pts=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";pts=Array.from({length:Math.min(70,Math.floor(innerWidth/18))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.5,v:Math.random()*.35+.08,a:Math.random()*6.28}))}resize();addEventListener("resize",resize);function draw(){ctx.clearRect(0,0,w,h);for(let p of pts){p.y-=p.v*devicePixelRatio;p.a+=.012;p.x+=Math.sin(p.a)*.18*devicePixelRatio;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle="rgba(230,190,85,"+(.28+.35*Math.abs(Math.sin(p.a*2)))+")";ctx.fill()}requestAnimationFrame(draw)}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)draw()})(); 
+// ===== Доп. анимации: числа, волна на кнопках, индикатор прокрутки =====
+function animateNumbers(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;$$(".stat b,.ad-stat b").forEach(el=>{let sf=el.dataset.s||"",n=parseInt(el.dataset.n??el.textContent,10);if(!(n>0))return;if(el.dataset.n===undefined&&String(n)!==el.textContent.trim())return;let t0=performance.now();(function step(t){let k=Math.min(1,(t-t0)/1000);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+sf;if(k<1)requestAnimationFrame(step)})(t0)})}
+animateNumbers();
+document.addEventListener("pointerdown",e=>{let b=e.target.closest(".btn,.navbtn,.ad-act");if(!b||b.disabled)return;let r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),x=document.createElement("span");x.className="ripple";x.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(x);setTimeout(()=>x.remove(),700)});
+addEventListener("scroll",()=>{let m=document.documentElement.scrollHeight-innerHeight;$("#scrollbar").style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`},{passive:true});
+
+// ===== Панель руководства =====
+function spark(v,k){let w=200,h=56,max=Math.max(...v,1),pts=v.map((x,i)=>[i*w/(v.length-1),h-8-(x/max)*(h-18)]),d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d879" stop-opacity=".42"/><stop offset="1" stop-color="#d9ad3e" stop-opacity="0"/></linearGradient></defs><path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#sg${k})"/><path d="${d}" pathLength="1" fill="none" stroke="#f7d879" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function adminDash(){
+ let staff=staffList(),T=today(),reps=Object.entries(db.reports),apps=Object.values(db.apps),
+ days=Array.from({length:7},(_,i)=>addDays(T,i-6)),
+ rDay=days.map(d=>reps.filter(([,r])=>r.date===d).length),
+ aDay=days.map(d=>apps.filter(a=>a.created&&new Date(a.created).toLocaleDateString("en-CA")===d).length),
+ newApps=apps.filter(a=>a.status==="new").length,
+ weekReps=reps.filter(([,r])=>r.from===from&&r.to===to),
+ done=new Set(weekReps.map(([,r])=>String(r.nick).toLowerCase())),
+ isDone=s=>done.has(s.nick.toLowerCase()),
+ doneN=staff.filter(([,s])=>isDone(s)).length,
+ pct=staff.length?Math.round(doneN/staff.length*100):0,
+ actSeries=Array.from({length:7},(_,i)=>{let d=addDays(from,i),set=new Set(weekReps.filter(([,r])=>(r.date||"")<=d).map(([,r])=>String(r.nick).toLowerCase()));return staff.length?Math.round(staff.filter(([,s])=>set.has(s.nick.toLowerCase())).length/staff.length*100):0}),
+ openTasks=Object.values(db.tasks||{}).filter(t=>t.status!=="done").length,
+ meS=(findStaff(me)||[null,null])[1],nm=meS?meS.nick:me,
+ role=meS?`${meS.role} · ${meS.rank}`:"Руководство УЦП УМВД",
+ diff=rDay[6]-rDay[5],
+ trend=diff?`<em class="ad-up ${diff<0?"down":""}">${diff>0?"↑ +"+diff:"↓ −"+(-diff)}</em>`:"",
+ recent=reps.sort((a,b)=>(b[1].created||0)-(a[1].created||0)).slice(0,4),
+ recentHTML=recent.map(([k,r])=>`<div class="ad-item"><div class="ad-thumb">📄</div><div style="min-width:0"><span class="ad-rank">${esc(r.rank||"Сотрудник")}</span><h4>${esc(r.nick)} — отчёт за ${fmt(r.from)}–${fmt(r.to)}</h4><p>${esc(r.desc||("Приложено ссылок: "+(r.links||[]).length))}</p></div><div class="ad-meta">📅 ${fmt(r.date)}<br>🔗 ${(r.links||[]).length}<br><button class="ad-link" data-copyrep="${k}">Копировать</button></div></div>`).join("")||'<div class="empty">Отчётов пока нет. Они появятся здесь после отправки.</div>',
+ rosterHTML=staff.slice(0,5).map(([,s],i)=>`<div class="ad-item"><div class="ad-ava sm">${esc((s.nick[0]||"?").toUpperCase())}</div><div style="min-width:0"><span class="ad-rank ${i===0?"top":""}">${esc(s.rank)}${i===0?" ♛":""}</span><div class="small">${esc(s.nick)} <span class="muted">· ${esc(s.fio)}</span></div></div><i class="ad-dot ${isDone(s)?"on":""}" title="${isDone(s)?"Отчитался на этой неделе":"Отчёта на неделе нет"}"></i></div>`).join("")||'<div class="empty">Состав пуст. Примите заявки, и сотрудники появятся здесь.</div>',
+ now=new Date().toLocaleString("ru-RU").replace(",","");
+ shell(`<div class="ad-top"><div class="ad-ava">${esc((nm||"Р")[0].toUpperCase())}</div><div class="ad-hello"><b>Здравствуйте, ${esc(nm||"руководство")}</b><span>${esc(role)}</span></div><div class="ad-clock">📅 <span id="adClock">${now}</span></div></div>
+ <section class="ad-banner"><svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#d9ad3e"><path d="M0 160V110h24V90h18v20h20V70l14-26 14 26v40h22V96h26v64zM190 160V84h20l12-30 12 30h20v76zM262 160v-58h28V60h6V36l8-24 8 24v24h6v42h30v58zM344 160v-76h24V70h32v90z"/></g></svg><div class="ad-title"><h1>УЦП <span>УМВД</span></h1><p>Дисциплина. Порядок. Безопасность.</p><i></i></div><div class="ad-quote">«Сильное управление — залог порядка в штате»<small>— Руководство УЦП УМВД</small></div></section>
+ <div class="ad-stats">
+  <div class="ad-stat"><div class="ad-ico">👥</div><div><b data-n="${staff.length}">${staff.length}</b><span class="l">Всего сотрудников</span></div>${spark([2,3,3,5,4,6,7],1)}</div>
+  <div class="ad-stat"><div class="ad-ico">📋</div><div><b data-n="${rDay[6]}">${rDay[6]}</b><span class="l">Отчётов за сегодня</span></div>${trend}${spark(rDay,2)}</div>
+  <div class="ad-stat"><div class="ad-ico">📨</div><div><b data-n="${newApps}">${newApps}</b><span class="l">Новых заявок</span></div>${spark(aDay,3)}</div>
+  <div class="ad-stat"><div class="ad-ico">🛡️</div><div><b data-n="${pct}" data-s="%">${pct}%</b><span class="l">Отчитались за неделю</span></div>${spark(actSeries,4)}</div>
+ </div>
+ <div class="ad-grid">
+  <div class="card"><div class="ad-head"><h2>📋 Последние отчёты</h2><button class="ad-link" data-go="submit">Подать отчёт →</button></div>${recentHTML}</div>
+  <div class="card"><div class="ad-head"><h2>👥 Состав подразделения</h2><button class="ad-link" data-go="staff">Просмотр →</button></div>${rosterHTML}</div>
+  <div class="card"><div class="ad-head"><h2>⚡ Быстрые действия</h2></div>
+   <button class="ad-act primary" data-go="apps">📨 Заявки на вступление${newApps?`<span class="ad-badge">${newApps}</span>`:""}</button>
+   <button class="ad-act" data-go="tasks">📌 Задачи и поручения${openTasks?`<span class="ad-badge">${openTasks}</span>`:""}</button>
+   <button class="ad-act" data-go="submit">📝 Подать отчёт</button>
+   <button class="ad-act" data-go="norm">📊 Еженедельная норма</button>
+   <button class="ad-act" data-go="settings">⚙️ Настроить систему</button>
+  </div>
+ </div>
+ <div class="ad-foot"><div class="crest">У</div><div style="flex:1;min-width:200px"><b>УЦП УМВД — центр контроля и управления личным составом</b><div class="small" style="opacity:.75">Вместе к порядку, вместе к цели.</div></div><div class="ad-chip"><i class="ad-dot on"></i>Отчитались: ${doneN} из ${staff.length}</div></div>`);
+ $$("[data-go]").forEach(b=>b.onclick=()=>setPage(b.dataset.go));
+ $$("[data-copyrep]").forEach(b=>b.onclick=()=>copy(reportText(db.reports[b.dataset.copyrep])));
+}
+setInterval(()=>{let c=$("#adClock");if(c)c.textContent=new Date().toLocaleString("ru-RU").replace(",","")},1000);
+</script> </body> </html>
